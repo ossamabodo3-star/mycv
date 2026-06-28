@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oussama Boudounit - Portfolio</title>
+    <!-- Icons FontAwesome modernin -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { 
+            background: #0a0a0a url('bg.jpg') no-repeat center center/cover; 
+            color: white; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* L-ktaba d l-wselt */
+        .header-section {
+            margin-bottom: 30px;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        .header-section h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+        .header-section h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #d1d1d1;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .header-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #00f2fe;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 2px solid rgba(0, 242, 254, 0.5);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* L-bar d les icônes (Blurred effect) */
+        .nav-container {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 40px;
+            border-radius: 15px;
+            display: flex;
+            gap: 35px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: slideUp 1.5s ease-in-out;
+        }
+        
+        .icon-item {
+            text-align: center;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 110px;
+        }
+        .icon-item:hover {
+            transform: translateY(-8px);
+            color: #00f2fe;
+            text-shadow: 0 0 10px rgba(0,242,254,0.6);
+        }
+        .icon-item i {
+            font-size: 2.3rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .icon-item span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Styling dyal l-Fenêtres (Modals) */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.75); 
+            backdrop-filter: blur(8px); 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 1000; 
+        }
+        .modal-content { 
+            background: #141414; 
+            color: #fff; 
+            padding: 35px; 
+            border-radius: 20px; 
+            max-width: 550px; 
+            width: 90%; 
+            text-align: left; 
+            position: relative; 
+            border: 1px solid rgba(0, 242, 254, 0.2); 
+            transform: scale(0.8); 
+            transition: all 0.3s ease; 
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.15);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal.active { display: flex; }
+        .modal.active .modal-content { transform: scale(1); }
+        
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #aaa; transition: 0.2s; }
+        .close-btn:hover { color: #ff4d4d; }
+        
+        .modal-content h2 { margin-bottom: 20px; color: #00f2fe; border-bottom: 2px solid #222; padding-bottom: 10px; font-size: 1.5rem; }
+        .modal-content p { color: #ccc; line-height: 1.6; margin-bottom: 15px; text-align: justify; }
+        .modal-content ul { list-style-position: inside; margin-top: 10px; }
+        .modal-content li { margin-bottom: 15px; color: #ddd; line-height: 1.5; list-style-type: none; border-left: 2px solid #00f2fe; padding-left: 10px; }
+        .modal-content strong { color: #fff; }
+        .modal-content .date { color: #00f2fe; font-size: 0.9rem; font-weight: bold; display: block; margin-bottom: 3px; }
+
+        /* Contact links f l-te7t */
+        .contact-bar {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            gap: 40px;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .contact-item {
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .contact-item:hover {
+            color: #00f2fe;
+            transform: scale(1.2);
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Section Textes -->
+    <div class="header-section">
+        <h1>Welcome to my CV</h1>
+        <h2>oussama boudounit</h2>
+        <h3>Cybersicherheit Technischer</h3>
+    </div>
+
+    <!-- Bar d les Icônes -->
+    <div class="nav-container">
+        <div class="icon-item" onclick="openModal('about')">
+            <i class="far fa-id-card"></i>
+            <span>about me</span>
+        </div>
+        <div class="icon-item" onclick="openModal('experience')">
+            <i class="fas fa-cogs"></i>
+            <span>Professional experience</span>
+        </div>
+        <div class="icon-item" onclick="openModal('education')">
+            <i class="fas fa-user-graduate"></i>
+            <span>Education</span>
+        </div>
+        <div class="icon-item" onclick="openModal('praktika')">
+            <i class="fas fa-book-open"></i>
+            <span>Experiences</span>
+        </div>
+        <div class="icon-item" onclick="openModal('skills')">
+            <i class="fas fa-tools"></i>
+            <span>skills</span>
+        </div>
+        <div class="icon-item" onclick="openModal('languages')">
+            <i class="fas fa-language"></i>
+            <span>languages</span>
+        </div>
+    </div>
+
+    <!-- Contact icons f l-te7t ga3 -->
+    <div class="contact-bar">
+        <div class="contact-item" onclick="openModal('contact-mail')"><i class="fas fa-envelope-open-text"></i></div>
+        <div class="contact-item" onclick="openModal('contact-phone')"><i class="fas fa-phone-alt"></i></div>
+    </div>
+
+    <!-- ================= FENÊTRES POP-UP (MODALS) ================= -->
+
+    <!-- 1. About Me (Über Mich) -->
+    <div id="about" class="modal" onclick="closeModal(event, 'about')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('about').classList.remove('active')">&times;</span>
+            <h2><i class="far fa-id-card"></i> About Me</h2>
+            <p>"I am a goal-oriented Cybersecurity Technician with practical experience in IT support, customer service, and system administration. I combine logical thinking with strong communication skills to quickly solve technical problems and provide optimal support. I am ready to successfully apply my German language skills (B2) in customer service."</p>
+        </div>
+    </div>
+
+    <!-- 2. Professional Experience (Berufserfahrung) -->
+    <div id="experience" class="modal" onclick="closeModal(event, 'experience')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('experience').classList.remove('active')">&times;</span>
+            <h2><i class="fas fa-cogs"></i> Professional Experience</h2>
+            <ul>
+                <li>
+                    <span class="date">01/2026 – 06/2026</span>
+                    <strong>IT Trainer & Technician</strong> – Robots & More SARL
+                    <br>• Tasks: Conducting IT and robotics training, hardware maintenance, system configuration, and technical support.
+                </li>
+                <li>
+                    <span class="date">2024</span>
+                    <strong>System Administrator & Cashier</strong> – Bakery (Amizmiz)
+                    <br>• Tasks: Independent management and configuration of the POS system via remote exchange with the developer. Database maintenance and product care in the system.
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. Education -->
+    <div id="education" class="modal" onclick="closeModal(event, 'education')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('education').classList.remove('active')">&times;</span>
+            <h2><i class="fas fa-user-graduate"></i> Education</h2>
+            <ul>
+                <li>
+                    <span class="date">2021 – 2023</span>
+                    <strong>Cybersecurity Technician</strong> – ISTA (OFPPT)
+                    <br>• Core areas: IT Security, Network Informatics (Networks and Systems), Protocols, System Configuration, and Troubleshooting.
+                </li>
+                <li>
+                    <span class="date">2020 – 2021</span>
+                    <strong>Studies in Network Informatics (First Year)</strong> – ISTA (OFPPT)
+                    <br>• Core areas: Fundamentals of computer science, network architecture, and system administration (before transitioning to Cybersecurity).
+                </li>
+                <li>
+                    <span class="date">2020</span>
+                    <strong>Abitur (Baccalauréat)</strong>
+                    <br>• Specialization: Life and Earth Sciences (SVT).
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4. Experiences / Internships (Praktika) -->
+    <div id="praktika" class="modal" onclick="closeModal(event, 'praktika')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('praktika').classList.remove('active')">&times;</span>
+            <h2><i class="fas fa-book-open"></i> Internships & Projects</h2>
+            <ul>
+                <li>
+                    <span class="date">2025</span>
+                    <strong>IT Support & IT Trainer (Internship)</strong> – Centre for Empowerment of Women's Competencies (Morfer Taouiat Qodorat Nissa)
+                    <br>• Tasks: Installation, cabling, and setup of PC workstations. Conducting IT foundational training for participants.
+                </li>
+                <li>
+                    <span class="date">2023</span>
+                    <strong>Administrative Internship (6 Months - Certificate available)</strong> – Municipality of Amizmiz (Commune Générale)
+                    <br>• Tasks: Insight into administrative organization, data entry, and citizen services.
+                </li>
+                <li>
+                    <span class="date">2023</span>
+                    <strong>Cashier & Clerk (1 Month Internship)</strong> – Trésorerie Générale du Royaume (TGR)
+                    <br>• Tasks: Independent cash management and customer service during a one-month tenure.
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5. Skills (Technical summary from education and roles) -->
+    <div id="skills" class="modal" onclick="closeModal(event, 'skills')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('skills').classList.remove('active')">&times;</span>
+            <h2><i class="fas fa-tools"></i> Technical Skills</h2>
+            <p><strong>IT Security & Administration:</strong> IT-Sicherheit, Systemkonfiguration, Troubleshooting, Protocols, Network Architecture, Data Entry.</p>
+            <p><strong>Hardware & Support:</strong> Hardware-Wartung, POS Systems, PC Cabling, Workstation Setup, Tech Support.</p>
+        </div>
+    </div>
+
+    <!-- 6. Languages (Sprachen) -->
+    <div id="languages" class="modal" onclick="closeModal(event, 'languages')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('languages').classList.remove('active')">&times;</span>
+            <h2><i class="fas fa-language"></i> Languages</h2>
+            <p><strong>Arabic:</strong> Native (★★★★★)</p>
+            <p><strong>German (Deutsche):</strong> B2 Proficiency (★★★★☆)</p>
+            <p><strong>French (Französisch):</strong> Professional (★★★★☆)</p>
+            <p><strong>English (Englisch):</strong> Technical (★★★☆☆)</p>
+        </div>
+    </div>
+
+    <!-- Contact Popups -->
+    <div id="contact-mail" class="modal" onclick="closeModal(event, 'contact-mail')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('contact-mail').classList.remove('active')">&times;</span>
+            <h2><i class="fas fa-envelope-open-text"></i> Email Me</h2>
+            <p>You can reach me directly via email at:</p>
+            <p><strong>boudounitoussama@gmail.com</strong></p>
+        </div>
+    </div>
+
+    <div id="contact-phone" class="modal" onclick="closeModal(event, 'contact-phone')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('contact-phone').classList.remove('active')">&times;</span>
+            <h2><i class="fas fa-phone-alt"></i> Phone Contact</h2>
+            <p>Feel free to contact me or message via WhatsApp:</p>
+            <p><strong>+212 696605448</strong></p>
+            <p style="font-size: 0.85rem; color: #888; margin-top: 5px;"><i class="fas fa-map-marker-alt"></i> Amizmiz, Marokko</p>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT FOR POPUPS ================= -->
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(event, id) {
+            if (event.target === document.getElementById(id)) {
+                document.getElementById(id).classList.remove('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
